@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="googlebot" content="noindex, nofollow, noarchive">
+    
+    <meta name="referrer" content="no-referrer">
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; framework-src 'none'; object-src 'none';">
+
+    <title>Zocin | SecOps & Offensive/Defensive Architecture</title>
+    
+    <style>
+        :root {
+            --bg: #0b0f19;
+            --text: #c9d1d9;
+            --accent: #58a6ff;
+            --green: #238636;
+            --border: #21262d;
+            --danger: #f85149;
+            --card: #161b22;
+            --terminal-gray: #8b949e;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1.6;
+            padding: 40px 20px;
+            margin: 0;
+            text-size-adjust: none;
+        }
+        .container { max-width: 950px; margin: 0 auto; }
+        header { border-bottom: 2px dashed var(--border); padding-bottom: 20px; margin-bottom: 35px; }
+        h1 { color: var(--accent); margin: 0 0 5px 0; font-size: 2em; }
+        h2 { color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 5px; margin-top: 40px; font-size: 1.4em; }
+        .subtitle { color: var(--terminal-gray); font-size: 0.95em; }
+        
+        /* Matriz de Perspectiva Dual (Black Hat vs Senior Defensor) */
+        .dual-perspective {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        @media (max-width: 768px) { .dual-perspective { grid-template-columns: 1fr; } }
+        
+        .pane {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 20px;
+            position: relative;
+        }
+        .pane.offensive { background: #1c1115; border-color: rgba(248, 81, 73, 0.3); }
+        .pane.defensive { background: #111c14; border-color: rgba(35, 134, 54, 0.3); }
+        
+        .pane-badge {
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            font-size: 0.75em;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
+        .offensive .pane-badge { background: var(--danger); color: white; }
+        .defensive .pane-badge { background: var(--green); color: white; }
+        
+        .pane h3 { margin-top: 0; font-size: 1.1em; display: flex; align-items: center; gap: 8px; }
+        .offensive h3 { color: var(--danger); }
+        .defensive h3 { color: var(--green); }
+        
+        .tags { color: var(--terminal-gray); font-size: 0.85em; margin-top: 15px; border-top: 1px dashed var(--border); padding-top: 10px; }
+        .tags strong { color: var(--accent); }
+        
+        /* Tablas e Inputs Hardened */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { text-align: left; padding: 10px; border: 1px solid var(--border); }
+        th { background: var(--card); color: var(--accent); }
+        
+        .secure-form { display: flex; flex-direction: column; gap: 12px; max-width: 450px; margin-top: 15px; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-group label { font-size: 0.85em; color: var(--terminal-gray); }
+        .form-group input {
+            background: var(--bg); border: 1px solid var(--border); color: var(--text);
+            padding: 8px; border-radius: 4px; font-family: inherit;
+        }
+        .form-group input:focus { outline: none; border-color: var(--accent); }
+        
+        .btn {
+            background-color: var(--green); border: 1px solid var(--border); color: white;
+            padding: 10px 15px; cursor: pointer; border-radius: 4px; font-family: inherit; font-weight: bold;
+        }
+        .btn:hover { background-color: #2ea44f; }
+        .btn-alt { background-color: #21262d; color: var(--text); }
+        .btn-alt:hover { background-color: #30363d; }
+        
+        .alert-box {
+            padding: 15px; border-radius: 4px; margin-top: 15px; font-weight: bold; font-size: 0.9em;
+            border: 1px solid var(--border); background: var(--card);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>[zocin] $ ./show_capabilities.sh</h1>
+        <div class="subtitle">Ingeniería en Seguridad de la Información | Análisis de Riesgos, Infraestructura Defensiva & Pentesting</div>
+    </header>
+
+    <section>
+        <h2>0x01. Enfoque de Seguridad (Mentalidad Dual)</h2>
+        <p>
+            Para construir defensas corporativas resilientes, es obligatorio modelar el comportamiento del adversario. Mi enfoque técnico equilibra la comprensión profunda de las tácticas ofensivas (Black Hat) con la ingeniería de detección y hardening sistemático (Senior SecOps) exigido en infraestructuras críticas.
+        </p>
+    </section>
+
+    <section>
+        <h2>0x02. Proyectos e Infraestructura Auditada</h2>
+
+        <div class="dual-perspective">
+            <div class="pane offensive">
+                <span class="pane-badge">Adversary Perspective</span>
+                <h3>☠️ Vector Ofensivo (Black Hat)</h3>
+                <p>Explotación de configuraciones heredadas defectuosas en Active Directory. Movimientos laterales mediante abusos de ACLs, ataques de Kerberoasting y escalada de privilegios locales aprovechando malas configuraciones de políticas de grupo (GPOs).</p>
+            </div>
+            <div class="pane defensive">
+                <span class="pane-badge">Architect Perspective</span>
+                <h3>🛡️ Control de Ingeniería (Senior Defence)</h3>
+                <p>Despliegue de un laboratorio virtualizado controlado. Centralización de telemetría de endpoints mediante agentes <strong>Sysmon</strong> avanzados hacia un clúster centralizado de <strong>Wazuh SIEM</strong>. Correlación de reglas personalizadas para la detección temprana de indicadores de compromiso (IoCs).</p>
+            </div>
+        </div>
+        <div style="margin-bottom: 40px; padding: 0 10px;">
+            <div class="tags"><strong>Keywords de Infraestructura:</strong> Active Directory Hardening, Wazuh SIEM, Windows Log Auditing, Mitre ATT&CK.</div>
+        </div>
+
+        <div class="dual-perspective">
+            <div class="pane offensive">
+                <span class="pane-badge">Adversary Perspective</span>
+                <h3>☠️ Vector Ofensivo (Black Hat)</h3>
+                <p>Inyección silenciosa de payloads maliciosos evadiendo firmas estáticas de firewalls (WAF lógicos), abusando de vulnerabilidades del OWASP Top 10 (tales como inyecciones de dependencias o Path Traversal) para automatizar el exfiltrado de datos confidenciales.</p>
+            </div>
+            <div class="pane defensive">
+                <span class="pane-badge">Architect Perspective</span>
+                <h3>🛡️ Control de Ingeniería (Senior Defence)</h3>
+                <p>Desarrollo de un script automatizado en <strong>Python</strong> para el análisis sintáctico (Log Parser) de flujos de peticiones. Uso de expresiones regulares estructuradas e inmutables que aíslan comportamientos anómalos y generan alertas en tiempo real antes de la denegación del servicio.</p>
+            </div>
+        </div>
+        <div style="margin-bottom: 40px; padding: 0 10px;">
+            <div class="tags"><strong>Keywords de Automatización:</strong> SecOps, Python Automation, Expresiones Regulares Seguras, Mitigación de Incidentes.</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>0x03. Core Técnico (Mapeo de Capacidades)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Dominio Técnico</th>
+                    <th>Herramientas y Frameworks</th>
+                    <th>Metodología / Contramedida</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Operaciones SOC / Defensivo</strong></td>
+                    <td>Wazuh SIEM, Elastic Stack, Sysmon, Wireshark</td>
+                    <td>Hardening de Sistemas Operativos, Análisis forense de logs corporativos</td>
+                </tr>
+                <tr>
+                    <td><strong>Auditoría / Ofensivo</strong></td>
+                    <td>Nmap, Burp Suite, Metasploit Framework</td>
+                    <td>Modelado de amenazas bajo metodologías OWASP y marcos MITRE ATT&CK</td>
+                </tr>
+                <tr>
+                    <td><strong>Automatización / Infraestructura</strong></td>
+                    <td>Python, Bash Scripting, Git, Linux (Debian/Arch)</td>
+                    <td>Despliegue seguro de scripts, control de versiones enfocado en DevSecOps</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>0x04. Demostración Interactiva: Engine de cybersec-tools</h2>
+        <p>Ejecución simulada en tiempo real de los scripts principales alojados en el ecosistema. Selecciona un script para observar la lógica de parseo, desinfección y detección de anomalías del lado del cliente:</p>
+        
+        <div class="pane" style="background: #050811; border-color: var(--accent);">
+            <div style="margin-bottom: 15px; display: flex; gap: 10px;">
+                <button class="btn" onclick="runSimulatedTool('log')"># Run Log_Parser.py</button>
+                <button class="btn" onclick="runSimulatedTool('scanner')"># Run Port_Sanitizer.py</button>
+                <button class="btn btn-alt" onclick="clearTerminal()">Clear</button>
+            </div>
+
+            <div id="terminalScreen" style="background: #000; font-family: monospace; padding: 15px; border-radius: 4px; border: 1px solid var(--border); min-height: 180px; color: #39ff14; box-shadow: inset 0 0 10px #000;">
+                <span style="color: var(--accent);">zocin@sec-ops:~$</span> <span id="terminalInput" style="color: white;">_</span>
+                <pre id="terminalOutput" style="color: #39ff14; margin-top: 10px; font-family: inherit; white-space: pre-wrap;"></pre>
+            </div>
+        </div>
+        <p style="margin-top: 20px;">
+            <a id="tools-repo-link" href="#" target="_blank" style="font-weight: bold; color: var(--green);">[✓] Examinar el Código Fuente Real de cybersec-tools en GitHub</a>
+        </p>
+    </section>
+
+    <section>
+        <h2>0x05. Canales de Comunicación y Parámetros OpSec</h2>
+        <p>Para anular las técnicas de recopilación automatizada de datos (*Web Scraping*), ataques de phishing dirigidos y envenenamiento de SEO, la información de contacto no reside en el código estático de la página. Se decodifica exclusivamente en la memoria del navegador tras una acción del usuario:</p>
+        <p>
+            <button class="btn btn-alt" onclick="executeInvertedDecryption()">[Desencriptar Canal Seguro]</button>
+            <span id="secure-target" style="display:none; margin-left:15px; font-weight:bold; color:var(--accent); border: 1px dashed var(--border); padding: 4px 8px;"></span>
+        </p>
+    </section>
+</div>
+
+<script>
+    /* [CONTRAMEDIDA EXTREMA ANTI-OSINT Y BOT-HARVESTING]
+       Tus URLs y correos específicos han sido codificados en Base64 para que los crawlers maliciosos o scrapers 
+       automáticos no indexen tus repositorios ni los vinculen a campañas automatizadas de spam o phishing. */
+       
+    const coreCodedPayloads = {
+        alias: "em9jaW4uc2Vj", // zocin.sec
+        gateway: "cHJvdG9uLm1l", // proton.me
+        toolsRepo: "aHR0cHM6Ly9naXRodWIuY29tL3pvY2luL2N5YmVyc2VjLXRvb2xz" // URL exacta de tu repositorio cybersec-tools
+    };
+
+    function executeInvertedDecryption() {
+        // Ejecución en caliente (In-Memory execution only) para mitigar volcados estáticos del DOM
+        const actor = atob(coreCodedPayloads.alias);
+        const node = atob(coreCodedPayloads.gateway);
+        const outputField = document.getElementById("secure-target");
+        
+        outputField.innerText = actor + "@" + node;
+        outputField.style.display = "inline-block";
+    }
+
+    // Inyección dinámica en caliente del enlace al repositorio cybersec-tools para mitigar scraping plano
+    document.addEventListener("DOMContentLoaded", () => {
+        const targetUrl = atob(coreCodedPayloads.toolsRepo);
+        const repoAnchor = document.getElementById("tools-repo-link");
+        if (repoAnchor) {
+            repoAnchor.href = targetUrl;
+            repoAnchor.rel = "noopener noreferrer"; // Hardening indispensable contra Tabnabbing (secuestro de ventanas)
+        }
+    });
+
+    // MOTOR DE SIMULACIÓN EN VIVO DE TUS CAPACIDADES DE PROGRAMACIÓN
+    function runSimulatedTool(type) {
+        const inputLine = document.getElementById("terminalInput");
+        const outputArea = document.getElementById("terminalOutput");
+        
+        clearTerminal();
+
+        if (type === 'log') {
+            inputLine.innerText = "python3 log_intrusion_parser.py --file /var/log/nginx/access.log";
+            outputArea.style.color = "#39ff14";
+            outputArea.innerText = 
+                "[*] Inicializando análisis heurístico de registros estáticos...\n" +
+                "[*] Procesando 1,420 líneas de eventos indexados.\n" +
+                "[!] ALERTA - EVENTO CRÍTICO DETECTADO:\n" +
+                "    -> IP Origen: 192.168.1.105\n" +
+                "    -> Payload Interceptado: /index.php?id=1' UNION SELECT NULL, username, password FROM users--\n" +
+                "    -> Clasificación OWASP: A03:2021-Injection (SQLi)\n" +
+                "    -> Contramedida SecOps: Firma mitigada. Solicitud descartada localmente mediante sanitización RegEx.\n" +
+                "[+] Proceso finalizado. Logs limpios. Tiempo de respuesta: 14ms.";
+        } 
+        else if (type === 'scanner') {
+            inputLine.innerText = "python3 port_sanitizer.py --target 10.0.0.15 --secure-mode";
+            outputArea.style.color = "#58a6ff";
+            outputArea.innerText = 
+                "[*] Escaneando host objetivo bajo parámetros OpSec mínimos...\n" +
+                "[-] Puerto 22/TCP (SSH)  -> ABIERTO | Alerta: Banner expone versión desactualizada.\n" +
+                "[✓] Puerto 80/TCP (HTTP) -> MITIGADO | Protección activa: Encabezados de seguridad validados (CSP, HSTS).\n" +
+                "[-] Puerto 445/TCP (SMB) -> CONFIGURACIÓN CRÍTICA DETECTADA | Protocolo vulnerable SMBv1 activo.\n" +
+                "[!] ACCIÓN DE ENDURECIMIENTO SUGERIDA: Deshabilitar SMBv1 de inmediato y aplicar reglas perimetrales.\n" +
+                "[+] Escaneo finalizado de forma segura.";
+        }
+    }
+
+    function clearTerminal() {
+        document.getElementById("terminalInput").innerText = "_";
+        document.getElementById("terminalOutput").innerText = "";
+    }
+</script>
+
+</body>
+</html>
